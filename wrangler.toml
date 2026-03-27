@@ -1,0 +1,29 @@
+name = "mycelium"
+main = ".open-next/worker.js"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "mycelium-db"
+database_id = "99a136d7-f083-46d6-a390-39a9bf20e101"
+migrations_dir = "drizzle"
+
+# R2 Storage
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "mycelium-uploads"
+
+# Environment variables
+[vars]
+NEXT_PUBLIC_APP_URL = "https://mycelium.store"
+R2_PUBLIC_URL = "https://pub-8057a5d71a654b26a46b746dbae3a13b.r2.dev"
+
+# Secrets (set via CLI, not here):
+#   wrangler secret put MERCADOPAGO_ACCESS_TOKEN
+
+

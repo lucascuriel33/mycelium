@@ -1,0 +1,147 @@
+/* ================================================================
+   globals.css — Neumorphic Soft UI Base
+   ================================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Layer ───────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: transparent; /* Neumorphism: no visible borders */
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-neu-bg text-neu-fg font-body text-base leading-relaxed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-extrabold tracking-tight text-neu-fg;
+  }
+
+  /* Remove default focus outlines; neumorphic inputs use ring instead */
+  :focus {
+    outline: none;
+  }
+
+  /* Scrollbar that blends with the neumorphic surface */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #e0e5ec;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(163, 177, 198, 0.6);
+    border-radius: 9999px;
+  }
+}
+
+/* ── Component Layer — Reusable Neumorphic Patterns ──────────── */
+@layer components {
+  /* ─ Card (extruded surface) ─ */
+  .neu-card {
+    @apply bg-neu-bg rounded-container shadow-neu-ext
+           transition-shadow duration-neu ease-neu;
+  }
+  .neu-card:hover {
+    @apply shadow-neu-ext-hover;
+  }
+
+  /* ─ Well (inset container for images, icons, inputs) ─ */
+  .neu-well {
+    @apply bg-neu-bg rounded-inner shadow-neu-inset;
+  }
+  .neu-well-deep {
+    @apply bg-neu-bg rounded-inner shadow-neu-inset-deep;
+  }
+
+  /* ─ Button (extruded → pressed) ─ */
+  .neu-btn {
+    @apply inline-flex items-center justify-center gap-2
+           bg-neu-bg rounded-base shadow-neu-ext
+           font-display font-bold text-sm tracking-wide text-neu-fg
+           px-6 py-3 cursor-pointer select-none
+           transition-[box-shadow,transform,background-color] duration-neu ease-neu
+           focus-visible:ring-2 focus-visible:ring-neu-accent
+           focus-visible:ring-offset-2 focus-visible:ring-offset-neu-bg
+           focus-visible:outline-none;
+  }
+  .neu-btn:hover {
+    @apply shadow-neu-ext-hover -translate-y-[1px];
+  }
+  .neu-btn:active {
+    @apply shadow-neu-inset translate-y-[0.5px];
+  }
+
+  /* Accent-filled variant */
+  .neu-btn-accent {
+    @apply neu-btn bg-neu-accent text-white;
+  }
+  .neu-btn-accent:hover {
+    @apply bg-neu-accent-light shadow-neu-ext-hover -translate-y-[1px];
+  }
+  .neu-btn-accent:active {
+    @apply shadow-neu-inset-accent translate-y-[0.5px];
+  }
+
+  /* ─ Input (inset default → deeper inset + ring on focus) ─ */
+  .neu-input {
+    @apply w-full bg-neu-bg rounded-base shadow-neu-inset
+           font-body text-neu-fg placeholder:text-neu-muted
+           px-4 py-3
+           transition-[box-shadow,transform,background-color] duration-neu ease-neu
+           focus:shadow-neu-inset-deep
+           focus:ring-2 focus:ring-neu-accent focus:ring-offset-2 focus:ring-offset-neu-bg;
+  }
+
+  /* ─ Badge / Tag ─ */
+  .neu-badge {
+    @apply inline-flex items-center rounded-full shadow-neu-ext-sm
+           bg-neu-bg px-3 py-1
+           font-body text-xs font-medium text-neu-muted;
+  }
+
+  /* ─ Icon Well (circular inset for icons) ─ */
+  .neu-icon {
+    @apply flex items-center justify-center
+           rounded-full shadow-neu-inset
+           bg-neu-bg w-10 h-10 text-neu-accent;
+  }
+}
+
+/* ── Utilities Layer ─────────────────────────────────────────── */
+@layer utilities {
+  /* Stagger children animations */
+  .stagger-children > * {
+    animation: fade-in-up 0.5s ease-out both;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 80ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
